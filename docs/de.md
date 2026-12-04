@@ -1,21 +1,27 @@
 # Klassroom
 
-Klassroom-Integration für Gladys Assistant.
+Digitales Mitteilungsheft der Grundschule: zeigt in Gladys die ungelesenen Nachrichten und ausstehenden Unterschriften jedes Kindes.
 
 ## Installation
 
-1. Öffnen Sie in Gladys **Integrationen** und dann den Store für externe Integrationen.
-2. Suchen Sie **Klassroom** und klicken Sie auf **Installieren**.
-3. Warten Sie, bis der Container gestartet ist: Die Integration erscheint in der Liste.
+Öffne in Gladys **Integrationen**, dann den Store für externe Integrationen, suche **Klassroom** und klicke auf **Installieren**. Warte, bis der Container gestartet ist.
 
 ## Konfiguration
 
-Öffnen Sie den Reiter **Konfiguration** der Integration und füllen Sie die angeforderten Felder aus. Jedes Feld wird direkt auf dem Bildschirm erklärt. Speichern Sie: Die Integration verbindet sich und zeigt ihren Status an.
+Gib E-Mail und Passwort deines Elternkontos ein (wie in der Klassroom-App) und speichere. Die Schaltfläche **Verbindung testen** prüft sie. Das Aktualisierungsintervall beträgt standardmäßig 10 Minuten. Die Zugangsdaten bleiben in Gladys und gehen nur an Klassroom.
 
 ## Verwendung
 
-Die von der Integration gefundenen Geräte erscheinen in Gladys. Sie können sie zu Ihren Dashboards hinzufügen und in Ihren Szenen verwenden.
+Klicke auf **Scannen**, um pro Kind ein Gerät mit zwei Zählern anzulegen: _Ungelesene Nachrichten_ und _Ausstehende Unterschriften_.
+
+## Szenen und Dashboards
+
+**Auslöser**: _Neue Nachricht_ und _Unterschrift erforderlich_ (Variablen: Kind, Anzahl, Titel). **Aktion**: _Klassroom aktualisieren_ (Ausgaben: children, unread_messages, pending_signatures). **Widget**: _Klassroom-Übersicht_ zeigt die Zähler pro Kind mit einer Schaltfläche Aktualisieren.
+
+## Einschränkungen
+
+Klassroom hat keine dokumentierte öffentliche API: die Anfragen sind eine Annahme und müssen ggf. angepasst werden. Nur Cloud, weltweit verfügbar.
 
 ## Hilfe
 
-Eine Frage oder ein Problem? Fragen Sie im [Forum der Gladys-Community](https://community.gladysassistant.com) oder eröffnen Sie ein Issue im [GitHub-Repository](https://github.com/gboulvin/gladys-klassroom/issues).
+Fragen oder Probleme? Frag im [Gladys-Community-Forum](https://community.gladysassistant.com) oder eröffne ein Issue im [GitHub-Repository](https://github.com/gboulvin/gladys-klassroom/issues).

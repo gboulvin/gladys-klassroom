@@ -3,177 +3,292 @@
   "type": "device",
   "name": "Klassroom",
   "description": {
-    "en": "Carnet de liaison numérique du primaire",
-    "fr": "Intégration Klassroom pour Gladys Assistant.",
-    "de": "Klassroom-Integration für Gladys Assistant.",
-    "es": "Integración de Klassroom para Gladys Assistant."
+    "en": "Digital school-home notebook for primary school: messages and signatures",
+    "fr": "Carnet de liaison numérique du primaire : messages et signatures des enfants",
+    "de": "Digitales Mitteilungsheft der Grundschule: Nachrichten und Unterschriften",
+    "es": "Cuaderno de enlace digital de primaria: mensajes y firmas de los niños"
   },
   "version": "1.0.0",
   "docker_image": "ghcr.io/gboulvin/gladys-klassroom:1.0.0",
   "gladys_version": ">=5.1.0",
   "cover_image": "https://raw.githubusercontent.com/gboulvin/gladys-klassroom/main/cover.png",
   "categories": ["services"],
-  "transports": ["local", "cloud"],
+  "transports": ["cloud"],
   "config_schema": [
     {
       "key": "intro",
       "type": "section",
-      "label": { "en": "Getting started", "fr": "Pour commencer" },
-      "description": {
-        "en": "The demo weather station reads real data from the free Open-Meteo API: pick the coordinates to observe. No account, no API key.",
-        "fr": "La station météo de démonstration lit de vraies données via l'API gratuite Open-Meteo : choisissez les coordonnées à observer. Pas de compte, pas de clé d'API."
+      "label": {
+        "en": "Getting started",
+        "fr": "Pour commencer",
+        "de": "Erste Schritte",
+        "es": "Primeros pasos"
       },
-      "links": [
-        {
-          "url": "https://open-meteo.com/en/docs",
-          "label": { "en": "Open-Meteo documentation", "fr": "Documentation Open-Meteo" }
-        }
-      ]
+      "description": {
+        "en": "Enter the parent account you use in the Klassroom app. Credentials stay in Gladys.",
+        "fr": "Saisissez le compte parent utilisé dans l'application Klassroom. Les identifiants restent dans Gladys.",
+        "de": "Gib das Elternkonto der Klassroom-App ein. Die Zugangsdaten bleiben in Gladys.",
+        "es": "Introduzca la cuenta de padres de la app Klassroom. Las credenciales se quedan en Gladys."
+      }
     },
     {
-      "key": "latitude",
-      "type": "number",
-      "label": { "en": "Latitude", "fr": "Latitude" },
-      "description": {
-        "en": "Latitude used for the demo weather sensor.",
-        "fr": "Latitude utilisée par le capteur météo de démonstration."
+      "key": "email",
+      "type": "string",
+      "label": {
+        "en": "Email",
+        "fr": "E-mail",
+        "de": "E-Mail",
+        "es": "Correo electrónico"
       },
-      "placeholder": { "en": "e.g. 48.8566", "fr": "ex. 48.8566" },
-      "required": true,
-      "default": 48.8566,
-      "min": -90,
-      "max": 90
+      "placeholder": {
+        "en": "e.g. parent@example.com",
+        "fr": "ex. parent@exemple.fr",
+        "de": "z. B. eltern@beispiel.de",
+        "es": "p. ej. padre@ejemplo.es"
+      },
+      "required": true
     },
     {
-      "key": "longitude",
-      "type": "number",
-      "label": { "en": "Longitude", "fr": "Longitude" },
-      "description": {
-        "en": "Longitude used for the demo weather sensor.",
-        "fr": "Longitude utilisée par le capteur météo de démonstration."
+      "key": "password",
+      "type": "secret",
+      "label": {
+        "en": "Password",
+        "fr": "Mot de passe",
+        "de": "Passwort",
+        "es": "Contraseña"
       },
-      "placeholder": { "en": "e.g. 2.3522", "fr": "ex. 2.3522" },
-      "required": true,
-      "default": 2.3522,
-      "min": -180,
-      "max": 180
+      "required": true
     },
     {
-      "key": "unit",
-      "type": "select",
-      "label": { "en": "Temperature unit", "fr": "Unité de température" },
+      "key": "api_url",
+      "type": "string",
+      "label": {
+        "en": "Service address",
+        "fr": "Adresse du service",
+        "de": "Dienstadresse",
+        "es": "Dirección del servicio"
+      },
+      "description": {
+        "en": "Only change it if Klassroom moves.",
+        "fr": "À modifier seulement si Klassroom change d'adresse.",
+        "de": "Nur ändern, wenn Klassroom umzieht.",
+        "es": "Cámbiela solo si Klassroom cambia de dirección."
+      },
       "required": false,
-      "default": "celsius",
-      "options": [
-        { "value": "celsius", "label": { "en": "Celsius", "fr": "Celsius" } },
-        { "value": "fahrenheit", "label": { "en": "Fahrenheit", "fr": "Fahrenheit" } }
-      ]
+      "default": "https://www.klassroom.co"
     },
     {
       "key": "poll_frequency",
       "type": "number",
-      "label": { "en": "Refresh interval (s)", "fr": "Intervalle de rafraîchissement (s)" },
+      "label": {
+        "en": "Refresh interval (s)",
+        "fr": "Intervalle de rafraîchissement (s)",
+        "de": "Aktualisierungsintervall (s)",
+        "es": "Intervalo de actualización (s)"
+      },
       "description": {
-        "en": "How often sensors are polled, in seconds (one minute minimum).",
-        "fr": "Fréquence d'interrogation des capteurs, en secondes (une minute minimum)."
+        "en": "How often Klassroom is read, in seconds (one minute minimum).",
+        "fr": "Fréquence de lecture de Klassroom, en secondes (une minute minimum).",
+        "de": "Wie oft Klassroom gelesen wird, in Sekunden (mindestens eine Minute).",
+        "es": "Frecuencia de lectura de Klassroom, en segundos (mínimo un minuto)."
       },
       "required": false,
-      "default": 300,
+      "default": 600,
       "min": 60,
       "max": 3600
     }
   ],
   "actions": [
     {
-      "key": "test_weather",
-      "label": { "en": "Test the weather provider", "fr": "Tester le fournisseur météo" },
+      "key": "test_connection",
+      "label": {
+        "en": "Test the connection",
+        "fr": "Tester la connexion",
+        "de": "Verbindung testen",
+        "es": "Probar la conexión"
+      },
       "timeout_seconds": 30
-    },
-    {
-      "key": "identify",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
-      "fields": [
-        {
-          "key": "device",
-          "type": "select",
-          "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
-          "required": true
-        }
-      ]
     }
   ],
   "scene_triggers": [
     {
-      "key": "motion_detected",
-      "label": { "en": "Motion detected", "fr": "Mouvement détecté" },
+      "key": "new_message",
+      "label": {
+        "en": "New message",
+        "fr": "Nouveau message",
+        "de": "Neue Nachricht",
+        "es": "Nuevo mensaje"
+      },
       "description": {
-        "en": "A demo motion sensor saw a person or an animal move.",
-        "fr": "Un détecteur de démonstration a vu bouger une personne ou un animal."
+        "en": "A new unread message arrived for a child.",
+        "fr": "Un nouveau message non lu est arrivé pour un enfant.",
+        "de": "Eine neue ungelesene Nachricht ist für ein Kind eingetroffen.",
+        "es": "Llegó un nuevo mensaje sin leer para un niño."
       },
       "fields": [
         {
           "key": "device",
           "type": "select",
           "source": "devices",
-          "label": { "en": "Sensor", "fr": "Détecteur" }
-        },
-        {
-          "key": "target",
-          "type": "multi_select",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" },
-          "options": [
-            { "value": "person", "label": { "en": "Person", "fr": "Personne" } },
-            { "value": "animal", "label": { "en": "Animal", "fr": "Animal" } }
-          ]
+          "label": {
+            "en": "Child",
+            "fr": "Enfant",
+            "de": "Kind",
+            "es": "Niño"
+          }
         }
       ],
       "variables": [
         {
-          "key": "target",
+          "key": "child",
           "type": "string",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" }
+          "label": {
+            "en": "Child",
+            "fr": "Enfant",
+            "de": "Kind",
+            "es": "Niño"
+          }
+        },
+        {
+          "key": "count",
+          "type": "number",
+          "label": {
+            "en": "Unread messages",
+            "fr": "Messages non lus",
+            "de": "Ungelesene Nachrichten",
+            "es": "Mensajes sin leer"
+          }
+        },
+        {
+          "key": "title",
+          "type": "string",
+          "label": {
+            "en": "Last message title",
+            "fr": "Titre du dernier message",
+            "de": "Titel der letzten Nachricht",
+            "es": "Título del último mensaje"
+          }
+        }
+      ]
+    },
+    {
+      "key": "signature_required",
+      "label": {
+        "en": "Signature required",
+        "fr": "Signature demandée",
+        "de": "Unterschrift erforderlich",
+        "es": "Firma solicitada"
+      },
+      "description": {
+        "en": "A document now waits for a parent's signature.",
+        "fr": "Un document attend désormais la signature d'un parent.",
+        "de": "Ein Dokument wartet auf die Unterschrift der Eltern.",
+        "es": "Un documento espera ahora la firma de un padre."
+      },
+      "fields": [
+        {
+          "key": "device",
+          "type": "select",
+          "source": "devices",
+          "label": {
+            "en": "Child",
+            "fr": "Enfant",
+            "de": "Kind",
+            "es": "Niño"
+          }
+        }
+      ],
+      "variables": [
+        {
+          "key": "child",
+          "type": "string",
+          "label": {
+            "en": "Child",
+            "fr": "Enfant",
+            "de": "Kind",
+            "es": "Niño"
+          }
+        },
+        {
+          "key": "count",
+          "type": "number",
+          "label": {
+            "en": "Pending signatures",
+            "fr": "Signatures en attente",
+            "de": "Ausstehende Unterschriften",
+            "es": "Firmas pendientes"
+          }
         }
       ]
     }
   ],
   "scene_actions": [
     {
-      "key": "identify_device",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
-      "description": {
-        "en": "Make a device signal itself (the demo light blinks).",
-        "fr": "Fait se signaler un appareil (la lampe de démonstration clignote)."
+      "key": "refresh_klassroom",
+      "label": {
+        "en": "Refresh Klassroom",
+        "fr": "Rafraîchir Klassroom",
+        "de": "Klassroom aktualisieren",
+        "es": "Actualizar Klassroom"
       },
-      "timeout_seconds": 15,
-      "fields": [
-        {
-          "key": "device",
-          "type": "select",
-          "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
-          "required": true
-        }
-      ],
+      "description": {
+        "en": "Read Klassroom now and update the counters.",
+        "fr": "Lit Klassroom maintenant et met à jour les compteurs.",
+        "de": "Liest Klassroom jetzt und aktualisiert die Zähler.",
+        "es": "Lee Klassroom ahora y actualiza los contadores."
+      },
+      "timeout_seconds": 30,
       "outputs": [
         {
-          "key": "signalled",
-          "type": "boolean",
-          "label": { "en": "Device signalled", "fr": "Appareil signalé" }
+          "key": "children",
+          "type": "number",
+          "label": {
+            "en": "Children",
+            "fr": "Enfants",
+            "de": "Kinder",
+            "es": "Niños"
+          }
+        },
+        {
+          "key": "unread_messages",
+          "type": "number",
+          "label": {
+            "en": "Unread messages",
+            "fr": "Messages non lus",
+            "de": "Ungelesene Nachrichten",
+            "es": "Mensajes sin leer"
+          }
+        },
+        {
+          "key": "pending_signatures",
+          "type": "number",
+          "label": {
+            "en": "Pending signatures",
+            "fr": "Signatures en attente",
+            "de": "Ausstehende Unterschriften",
+            "es": "Firmas pendientes"
+          }
         }
       ]
     }
   ],
   "widgets": [
     {
-      "key": "demo_status",
-      "label": { "en": "Demo status", "fr": "État de la démo" },
-      "description": {
-        "en": "Live temperature and plug power, plug connection and observed location.",
-        "fr": "Température et puissance en direct, connexion de la prise, position observée."
+      "key": "overview",
+      "label": {
+        "en": "Klassroom overview",
+        "fr": "Vue Klassroom",
+        "de": "Klassroom-Übersicht",
+        "es": "Resumen de Klassroom"
       },
-      "icon": "activity",
-      "action_timeout_seconds": 15
+      "description": {
+        "en": "Unread messages and signatures per child.",
+        "fr": "Messages non lus et signatures par enfant.",
+        "de": "Ungelesene Nachrichten und Unterschriften pro Kind.",
+        "es": "Mensajes sin leer y firmas por niño."
+      },
+      "icon": "mail",
+      "action_timeout_seconds": 30
     }
   ]
 }

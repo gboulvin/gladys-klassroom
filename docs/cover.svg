@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 534" width="800" height="534">
+  <rect width="800" height="534" fill="#1e4fa3"/>
+  <rect y="400" width="800" height="134" fill="#173d80"/>
+  <g transform="translate(400 190)">
+    <rect x="-130" y="-90" width="120" height="160" rx="10" fill="#fff"/>
+    <rect x="10" y="-90" width="120" height="160" rx="10" fill="#fff"/>
+    <rect x="-8" y="-90" width="16" height="160" fill="#f5b82e"/>
+    <g stroke="#9db6e0" stroke-width="8" stroke-linecap="round">
+      <line x1="-108" y1="-55" x2="-32" y2="-55"/><line x1="-108" y1="-30" x2="-32" y2="-30"/>
+      <line x1="-108" y1="-5" x2="-50" y2="-5"/><line x1="32" y1="-55" x2="108" y2="-55"/>
+      <line x1="32" y1="-30" x2="108" y2="-30"/>
+    </g>
+    <path d="M40 30 l18 18 l40 -40" fill="none" stroke="#2fa866" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <text x="400" y="360" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="84" font-weight="700" fill="#fff">Klassroom</text>
+  <text x="400" y="460" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="30" fill="#cfdcf5">Carnet de liaison · Gladys Assistant</text>
+</svg>
