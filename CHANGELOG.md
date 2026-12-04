@@ -10,6 +10,8 @@ the notes of the version's GitHub Release.
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-04
+
 ### Added
 
 - First version of the Klassroom integration (cloud): one device per child with _Unread messages_ and _Pending signatures_ counters, `new_message` and `signature_required` scene triggers, a `refresh_klassroom` scene action, an `overview` dashboard widget and a "Test the connection" button. The Klassroom endpoints are unverified guesses (no public API).
@@ -23,4 +25,5 @@ the notes of the version's GitHub Release.
 
 - The template's demo devices, weather driver, scene actions and widget.
 
-[Unreleased]: https://github.com/gboulvin/gladys-klassroom/commits/main
+[Unreleased]: https://github.com/gboulvin/gladys-klassroom/compare/v1.1.0...HEAD
+[1.1.0]: https://github.com/gboulvin/gladys-klassroom/releases/tag/v1.1.0
