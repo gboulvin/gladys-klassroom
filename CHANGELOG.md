@@ -12,6 +12,15 @@ the notes of the version's GitHub Release.
 
 ### Added
 
-- First version of the Klassroom integration, created from the Gladys JavaScript template.
+- First version of the Klassroom integration (cloud): one device per child with _Unread messages_ and _Pending signatures_ counters, `new_message` and `signature_required` scene triggers, a `refresh_klassroom` scene action, an `overview` dashboard widget and a "Test the connection" button. The Klassroom endpoints are unverified guesses (no public API).
+- Manifest texts, documentation and messages in English, French, German and Spanish; new cover image.
+
+### Changed
+
+- Checked the SDK: `@gladysassistant/integration-sdk` is already at its latest version (0.16.1).
+
+### Removed
+
+- The template's demo devices, weather driver, scene actions and widget.
 
 [Unreleased]: https://github.com/gboulvin/gladys-klassroom/commits/main
